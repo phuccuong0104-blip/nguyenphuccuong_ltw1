@@ -68,24 +68,19 @@ $students = [$student1, $student2, $student3];
                 <th>Điểm HTML</th>
                 <th>Điểm CSS</th>
                 <th>Điểm PHP</th>
+                <th>Tổng điểm</th>
             </tr>
         </thead>
 
         <tbody>
 
-            <?php foreach ($students as $student): ?>
+            
+<?php foreach ($students as $student): ?>
 
-            <tr>
-                <td><?= htmlspecialchars($student->studentId) ?></td>
-                <td><?= htmlspecialchars($student->fullName) ?></td>
-                <td><?= htmlspecialchars($student->gender) ?></td>
-                <td><?= $student->birthYear ?></td>
-                <td><?= $student->scoreHtml ?></td>
-                <td><?= $student->scoreCss ?></td>
-                <td><?= $student->scorePhp ?></td>
-            </tr>
+    <?php $student->showInfo(); ?>
 
-            <?php endforeach; ?>
+<?php endforeach; ?>
+
 
         </tbody>
 
