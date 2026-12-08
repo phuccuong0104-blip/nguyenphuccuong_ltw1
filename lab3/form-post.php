@@ -7,22 +7,68 @@ $email = '';
 $gender = '1';
 $genderText = 'Nam';
 $mclass = '';
+$errors = [];
 
-if (isset($_POST['fullname'])) {
-    // Nhận dữ liệu từ Form (POST)
-    $fullname = $_POST['fullname'] ?? '';
-    $age      = $_POST['age'] ?? '';
-    $email    = $_POST['email'] ?? '';
-    $gender   = $_POST['gender'] ?? '1';
+$validGenders = ['1', '2', '3'];
+$validClasses = ['CNTT1', 'CNTT2', 'KTPM1'];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // Nhận dữ liệu từ Form
+    $fullname = trim($_POST['fullname'] ?? '');
+    $age      = trim((string)($_POST['age'] ?? ''));
+    $email    = trim($_POST['email'] ?? '');
+    $gender   = $_POST['gender'] ?? '';
     $mclass   = $_POST['mclass'] ?? '';
 
-    // Xác định giới tính
-    $genderText = ($gender == "1") ? "Nam" : (($gender == "2") ? "Nữ" : "Khác");
+    // 1. Kiểm tra họ và tên
+    if ($fullname === '' || empty($fullname)) {
+        $errors[] = "Họ và tên không được để trống.";
+    } elseif (mb_strlen($fullname, 'UTF-8') < 5) {
+        $errors[] = "Họ và tên phải có ít nhất 5 ký tự.";
+    }
+
+    // 2. Kiểm tra tuổi (số nguyên từ 18 đến 60)
+    $ageInt = filter_var($age, FILTER_VALIDATE_INT);
+    if ($age === '' || $ageInt === false) {
+        $errors[] = "Tuổi phải là số nguyên hợp lệ.";
+    } elseif ($ageInt < 18 || $ageInt > 60) {
+        $errors[] = "Tuổi phải là số nguyên từ 18 đến 60.";
+    }
+
+    // 3. Kiểm tra email
+    if ($email === '' || empty($email)) {
+        $errors[] = "Email không được để trống.";
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors[] = "Email không hợp lệ.";
+    }
+
+    // 4. Kiểm tra giới tính
+    if (!in_array($gender, $validGenders, true)) {
+        $errors[] = "Vui lòng chọn giới tính hợp lệ.";
+    } else {
+        $genderText = ($gender === '1') ? 'Nam' : (($gender === '2') ? 'Nữ' : 'Khác');
+    }
+
+    // 5. Kiểm tra lớp
+    if ($mclass === '' || !in_array($mclass, $validClasses, true)) {
+        $errors[] = "Vui lòng chọn lớp hợp lệ.";
+    }
 }
 ?>
 
 <section class="mb-5 shadow p-3 mx-auto" style="max-width: 500px;">
     <h2>Thông tin sinh viên</h2>
+
+    <?php if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($errors)): ?>
+        <div class="alert alert-danger" role="alert">
+            <strong>Vui lòng kiểm tra lại thông tin:</strong>
+            <ul class="mb-0 mt-1">
+                <?php foreach ($errors as $error): ?>
+                    <li><?= htmlspecialchars($error) ?></li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    <?php endif; ?>
 
     <form action="form-post.php" method="post">
         <div class="mb-3">
@@ -35,7 +81,7 @@ if (isset($_POST['fullname'])) {
         <div class="mb-3">
             <label for="age" class="form-label">Tuổi</label>
             <input type="number" class="form-control"
-                   id="age" name="age" min="1" max="150"
+                   id="age" name="age" min="18" max="60"
                    value="<?= htmlspecialchars($age) ?>" required>
         </div>
 
@@ -50,17 +96,17 @@ if (isset($_POST['fullname'])) {
             <label class="form-label d-block">Giới tính:</label>
             <div class="form-check form-check-inline">
                 <input type="radio" class="form-check-input" id="gender1" name="gender" value="1"
-                       <?= ($gender == "1") ? 'checked' : '' ?>>
+                       <?= ($gender === '1') ? 'checked' : '' ?>>
                 <label class="form-check-label" for="gender1">Nam</label>
             </div>
             <div class="form-check form-check-inline">
                 <input type="radio" class="form-check-input" id="gender2" name="gender" value="2"
-                       <?= ($gender == "2") ? 'checked' : '' ?>>
+                       <?= ($gender === '2') ? 'checked' : '' ?>>
                 <label class="form-check-label" for="gender2">Nữ</label>
             </div>
             <div class="form-check form-check-inline">
                 <input type="radio" class="form-check-input" id="gender3" name="gender" value="3"
-                       <?= ($gender == "3") ? 'checked' : '' ?>>
+                       <?= ($gender === '3') ? 'checked' : '' ?>>
                 <label class="form-check-label" for="gender3">Khác</label>
             </div>
         </div>
@@ -85,7 +131,7 @@ if (isset($_POST['fullname'])) {
         </div>
     </form>
 
-    <?php if ($_SERVER['REQUEST_METHOD'] === 'POST'): ?>
+    <?php if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($errors)): ?>
         <div class="card mt-4">
             <div class="card-header bg-primary text-white">
                 Thông tin đã nhập
