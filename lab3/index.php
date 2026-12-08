@@ -1,52 +1,57 @@
 <?php
-require_once __DIR__ . "/functions/common.php";
-$laptops = [
-    ["id" => "LT001", "proname" => "Dell Inspiron 15", "quantity" => 10, "price" => 16500000],
-];
-
-$accessories = [
-    ["id" => "PK001", "proname" => "Chuột Logitech M331", "quantity" => 20, "price" => 320000],
-];
+require __DIR__ . '/includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    ...
-</head>
-<body>
-    ...
-    <main class="container my-4">
-        <section>
-            <?php showProductTable($laptops, "Danh sách Laptop"); ?>
-        </section>
 
-        <section class="mt-5">
-            <?php showProductTable($accessories, "Danh sách Phụ kiện máy tính"); ?>
-        </section>
-    </main>
-    ...
-</body>
-</html>
-<h6>Liên kết</h6>
-                    <ul class="list-unstyled small">
-                        <li><a href="#" class="text-secondary text-decoration-none">Liên kết 1</a></li>
-                        <li><a href="#" class="text-secondary text-decoration-none">Liên kết 2</a></li>
-                        <li><a href="#" class="text-secondary text-decoration-none">Liên kết 3</a></li>
-                        <li><a href="#" class="text-secondary text-decoration-none">Liên kết 4</a></li>
-                    </ul>
-                </div>
-                <div class="col-md-4 mb-3">
-                    <h6>Thông tin sinh viên</h6>
-                    <p class="small text-secondary mb-1">Họ tên: Nguyen Phuc Cuong</p>
-                    <p class="small text-secondary mb-1">MSSV: 2125110090</p>
-                    <p class="small text-secondary mb-0">Email: phuccuong0104@example.com</p>
-                </div>
-            </div>
-            <hr class="border-secondary">
-            <p class="text-center small text-secondary mb-0">© 2026 Website PHP. All Rights Reserved.</p>
-        </div>
-    </footer>
+<!-- MAIN CONTENT -->
+<div class="container my-4">
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+    <!-- Nội dung 1 -->
+    <div class="mb-4">
+        <h4>Lorem ipsum dolor sit amet.</h4>
+
+        <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit.
+            Aliquam id quasi voluptate saepe! Quasi repellat aliquid
+            obcaecati et dolorem quidem tenetur error ad similique,
+            molestias non, iste exercitationem suscipit et minima
+            molestiae corporis eligendi laudantium voluptatibus facilis
+            nobis est ducimus eum! Rerum sapiente ut asperiores laborum,
+            aut quia quam nisi deserunt.
+        </p>
+    </div>
+
+    <!-- Nội dung 2 -->
+    <div class="mb-4">
+        <h4>Lorem ipsum dolor sit amet.</h4>
+
+        <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit.
+            Aliquam id quasi voluptate saepe! Quasi repellat aliquid
+            obcaecati et dolorem quidem tenetur error ad similique,
+            molestias non, iste exercitationem suscipit et minima
+            molestiae corporis eligendi laudantium voluptatibus facilis
+            nobis est ducimus eum! Rerum sapiente ut asperiores laborum,
+            aut quia quam nisi deserunt.
+        </p>
+    </div>
+
+    <!-- Nội dung 3 -->
+    <div class="mb-4">
+        <h4>Lorem ipsum dolor sit amet.</h4>
+
+        <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit.
+            Aliquam id quasi voluptate saepe! Quasi repellat aliquid
+            obcaecati et dolorem quidem tenetur error ad similique,
+            molestias non, iste exercitationem suscipit et minima
+            molestiae corporis eligendi laudantium voluptatibus facilis
+            nobis est ducimus eum! Rerum sapiente ut asperiores laborum,
+            aut quia quam nisi deserunt.
+        </p>
+    </div>
+
+</div>
+
+<?php
+require __DIR__ . '/includes/footer.php';
+?>
