@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $mclass   = $_POST['mclass'] ?? '';
 
     // 1. Kiểm tra họ và tên
-    if ($fullname === '' || empty($fullname)) {
+    if (empty($fullname)) {
         $errors[] = "Họ và tên không được để trống.";
     } elseif (mb_strlen($fullname, 'UTF-8') < 5) {
         $errors[] = "Họ và tên phải có ít nhất 5 ký tự.";
@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // 3. Kiểm tra email
-    if ($email === '' || empty($email)) {
+    if (empty($email)) {
         $errors[] = "Email không được để trống.";
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors[] = "Email không hợp lệ.";
@@ -50,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // 5. Kiểm tra lớp
-    if ($mclass === '' || !in_array($mclass, $validClasses, true)) {
+    if (empty($mclass) || !in_array($mclass, $validClasses, true)) {
         $errors[] = "Vui lòng chọn lớp hợp lệ.";
     }
 }
@@ -58,17 +58,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <section class="mb-5 shadow p-3 mx-auto" style="max-width: 500px;">
     <h2>Thông tin sinh viên</h2>
-
-    <?php if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($errors)): ?>
-        <div class="alert alert-danger" role="alert">
-            <strong>Vui lòng kiểm tra lại thông tin:</strong>
-            <ul class="mb-0 mt-1">
-                <?php foreach ($errors as $error): ?>
-                    <li><?= htmlspecialchars($error) ?></li>
-                <?php endforeach; ?>
-            </ul>
-        </div>
-    <?php endif; ?>
 
     <form action="form-post.php" method="post">
         <div class="mb-3">
@@ -131,36 +120,46 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </form>
 
-    <?php if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($errors)): ?>
-        <div class="card mt-4">
-            <div class="card-header bg-primary text-white">
-                Thông tin đã nhập
+    <?php if ($_SERVER['REQUEST_METHOD'] === 'POST'): ?>
+        <?php if (count($errors) > 0): ?>
+            <div class="alert alert-danger mt-4">
+                <ul class="mb-0">
+                    <?php foreach ($errors as $error): ?>
+                        <li><?= htmlspecialchars($error) ?></li>
+                    <?php endforeach; ?>
+                </ul>
             </div>
-            <div class="card-body">
-                <table class="table table-bordered mb-0">
-                    <tr>
-                        <th>Họ và tên</th>
-                        <td><?= htmlspecialchars($fullname) ?></td>
-                    </tr>
-                    <tr>
-                        <th>Tuổi</th>
-                        <td><?= htmlspecialchars($age) ?></td>
-                    </tr>
-                    <tr>
-                        <th>Email</th>
-                        <td><?= htmlspecialchars($email) ?></td>
-                    </tr>
-                    <tr>
-                        <th>Giới tính</th>
-                        <td><?= htmlspecialchars($genderText) ?></td>
-                    </tr>
-                    <tr>
-                        <th>Lớp</th>
-                        <td><?= htmlspecialchars($mclass) ?></td>
-                    </tr>
-                </table>
+        <?php else: ?>
+            <div class="card mt-4">
+                <div class="card-header bg-primary text-white">
+                    Thông tin đã nhập
+                </div>
+                <div class="card-body">
+                    <table class="table table-bordered mb-0">
+                        <tr>
+                            <th>Họ và tên</th>
+                            <td><?= htmlspecialchars($fullname) ?></td>
+                        </tr>
+                        <tr>
+                            <th>Tuổi</th>
+                            <td><?= htmlspecialchars($age) ?></td>
+                        </tr>
+                        <tr>
+                            <th>Email</th>
+                            <td><?= htmlspecialchars($email) ?></td>
+                        </tr>
+                        <tr>
+                            <th>Giới tính</th>
+                            <td><?= htmlspecialchars($genderText) ?></td>
+                        </tr>
+                        <tr>
+                            <th>Lớp</th>
+                            <td><?= htmlspecialchars($mclass) ?></td>
+                        </tr>
+                    </table>
+                </div>
             </div>
-        </div>
+        <?php endif; ?>
     <?php endif; ?>
 </section>
 
