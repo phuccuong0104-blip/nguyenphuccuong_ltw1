@@ -32,4 +32,29 @@ class StudentDAO
 
         return $students;
     }
+
+    public function getById(int $id): ?Student
+    {
+        $sql = "SELECT * FROM students WHERE id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $row = $result->fetch_assoc();
+
+        if (!$row) {
+            return null;
+        }
+
+        $student = new Student(
+            $row["studentcode"],
+            $row["fullname"],
+            $row["phone"],
+            $row["gender"]
+        );
+        $student->id = (int)$row["id"];
+        $student->createdAt = $row["created_at"];
+
+        return $student;
+    }
 }
