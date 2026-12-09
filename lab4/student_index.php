@@ -48,3 +48,8 @@ require_once __DIR__ . "/includes/header.php";
 <?php
 require_once __DIR__ . "/includes/footer.php";
 ?>
+<form action="student_delete.php" method="post" class="d-inline"
+      onsubmit="return confirm('Bạn có chắc muốn xóa sinh viên này không?');">
+    <input type="hidden" name="id" value="<?= $sv->id ?>">
+    <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+</form>

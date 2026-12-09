@@ -72,4 +72,29 @@ class StudentDAO
 
         return $stmt->execute();
     }
+
+    public function update(Student $student): bool
+    {
+        $sql = "UPDATE students SET studentcode = ?, fullname = ?, phone = ?, gender = ? WHERE id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param(
+            "ssssi",
+            $student->studentCode,
+            $student->fullName,
+            $student->phone,
+            $student->gender,
+            $student->id
+        );
+
+        return $stmt->execute();
+    }
+
+    public function delete(int $id): bool
+    {
+        $sql = "DELETE FROM students WHERE id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $id);
+
+        return $stmt->execute();
+    }
 }
